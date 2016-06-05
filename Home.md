@@ -38,7 +38,7 @@ For updates, discussions, troubleshooting and more, visit our interactive forum 
 - <a href=#T1-fit-nonlinear-vs-weighted-linear-least-squares>T1 fit: nonlinear vs. weighted-linear least-squares</a>
 - <a href=#parallel-computing>Parallel computing</a>
 - <a href=#matlab-toolboxes>MATLAB Toolboxes</a>
-- <a href=#EPI-to-SPGR-registration>EPI to SPGR registratio</a>
+- <a href=#EPI-2-SPGR-registration>EPI to SPGR registratio</a>
 
 
 
