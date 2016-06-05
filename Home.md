@@ -38,6 +38,7 @@ For updates, discussions, troubleshooting and more, visit our interactive forum 
 - <a href=#T1-fit-nonlinear-vs-weighted-linear-least-squares>T1 fit: nonlinear vs. weighted-linear least-squares</a>
 - <a href=#parallel-computing>Parallel computing</a>
 - <a href=#matlab-toolboxes>MATLAB Toolboxes</a>
+- <a href=#EPI-to-SPGR-registration>EPI to SPGR registratio</a>
 
 
 
@@ -312,5 +313,23 @@ Certain toolboxes may only be required for optional segments in the code, though
 Two notes on toolbox usage in mrQ v.2:
   -  Within mrQ_run's Section XI ("Fitting PD from M0"), in mrQ_boxScaleGlobLinear, the function "graphconncomp" was called. This was the only usage of the Bioinformatics toolbox. We have replaced it with the function "conncomp", from Alec Jacobson's [gptoolbox](https://github.com/alecjacobson/gptoolbox). Thanks to his code, the Bioinformatics toolbox is no longer required in mrQ.
   -  In the parallel computing (such as in mrQ_T1M0_LWFit.m), mrQ checks whether the Parallel Computing Toolbox is available. If so, it uses parfor-loops, as the "parfor" command is provided by this toolbox; if not, it uses for-loops. Though in these instances the Parallel Computing Toolbox is not required, it may be required at other junctions in the code.
+
+### EPI to SPGR registration ###
+
+To register the SPGR T1 to a fitted T1 SEIR we are using ANTS.
+This registration is not always successful. 
+To will make sure that the registration is successful we calculate the local gradient between
+the two images. We like to have a minimal gradient score.
+We define a maximal threshold to this gradient score in the parameter mrQ.QuantAntsThresh .
+
+Note that this threshold might be different between scanner and depend on image quality and epi artifacts.  We find that 0.65 is value on  GE Discovery MR750 and 0.8 for Siemens Skyra.
+Please try it for your data!!!
+
+To achieve this registration goal our functions will try different starting point.
+To do so we will register the SEIR image each time to a different
+inversion time image.
+Additionally, we will try to register the SPGR to an ACPC space or to native space.
+Last we will try crop the SPGR image and remove dark area that can effect the registration.
+
 
 Further updates about MATLAB toolbox usage will be announced on the forum or in future releases of mrQ.
