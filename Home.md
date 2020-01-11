@@ -129,6 +129,8 @@ mrQ requires the following openly distributed code repositories:
 1. 2-4 SPGR (not fast SPGR) scans with multiple flip angles recommended (e.g., 4, 10, 20 and 30 degrees).  
 2. All scans should have a single TR.
 3. Scans should have a minimal TE, about 2 msec. (Longer TE generates T2* weighting)
+   - In case you use scans with multiple TEs (which can be used for R2* fitting), create new niftis with only the shortest 
+     TE for each flip angle and provide this as input for mrQ.
 4. *Optional*: Save the multi-coil information. 
    - *GE*: Change the scanner default by editing the saveinter cv: saveinter=1.
    - *Siemens*: To save the individual coil information:  System &#10142; Miscellaneous &#10142; Save Uncombined.
